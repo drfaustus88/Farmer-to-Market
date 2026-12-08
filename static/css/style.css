@@ -194,6 +194,12 @@ h3 {
     color: var(--color-primary);
 }
 
+.nav-user {
+    font-weight: 500;
+    color: var(--color-primary-dark);
+    font-size: 0.95rem;
+}
+
 .mobile-menu-btn {
     display: none;
     flex-direction: column;
@@ -276,6 +282,28 @@ h3 {
 
 .btn-block {
     width: 100%;
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: 0.85rem 0;
+    font-size: 0.95rem;
+}
+
+.alert-error {
+    background: #fef2f2;
+    color: var(--color-error);
+    border-bottom: 1px solid #fecaca;
+}
+
+.form-error {
+    background: #fef2f2;
+    color: var(--color-error);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+    font-size: 0.9rem;
+    border: 1px solid #fecaca;
 }
 
 /* ---------- Hero ---------- */

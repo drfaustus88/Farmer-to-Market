@@ -9,39 +9,51 @@
                 <p>Join Farmer-to-Market as a Farmer or Buyer</p>
             </div>
 
+            {% if error %}
+            <div class="form-error">{{ error }}</div>
+            {% endif %}
+
             <form class="auth-form" method="post" action="/register">
                 <div class="form-group">
                     <label for="full_name">Full name</label>
-                    <input type="text" id="full_name" name="full_name" required placeholder="Thabo Molefe">
+                    <input type="text" id="full_name" name="full_name" required
+                           placeholder="Thabo Molefe"
+                           value="{{ form_data.full_name or '' }}">
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email address</label>
-                    <input type="email" id="email" name="email" required placeholder="you@example.com">
+                    <input type="email" id="email" name="email" required
+                           placeholder="you@example.com"
+                           value="{{ form_data.email or '' }}">
                 </div>
 
                 <div class="form-group">
                     <label for="phone">Phone number</label>
-                    <input type="tel" id="phone" name="phone" required placeholder="082 123 4567">
+                    <input type="tel" id="phone" name="phone" required
+                           placeholder="082 123 4567"
+                           value="{{ form_data.phone or '' }}">
                 </div>
 
                 <div class="form-group">
                     <label for="role">I am a...</label>
                     <select id="role" name="role" required>
-                        <option value="" disabled selected>Select your role</option>
-                        <option value="farmer">Farmer – I grow and sell produce</option>
-                        <option value="buyer">Buyer – I source produce for my business or home</option>
+                        <option value="" disabled {% if not form_data.role %}selected{% endif %}>Select your role</option>
+                        <option value="farmer" {% if form_data.role == 'farmer' %}selected{% endif %}>Farmer – I grow and sell produce</option>
+                        <option value="buyer" {% if form_data.role == 'buyer' %}selected{% endif %}>Buyer – I source produce for my business or home</option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required placeholder="Create a strong password" minlength="8">
+                    <input type="password" id="password" name="password" required
+                           placeholder="Create a strong password" minlength="8">
                 </div>
 
                 <div class="form-group">
                     <label for="password_confirm">Confirm password</label>
-                    <input type="password" id="password_confirm" name="password_confirm" required placeholder="Repeat your password">
+                    <input type="password" id="password_confirm" name="password_confirm" required
+                           placeholder="Repeat your password">
                 </div>
 
                 <div class="form-group">

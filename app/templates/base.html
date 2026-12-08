@@ -23,8 +23,14 @@
                 <a href="/" class="nav-link {% if page == 'home' %}active{% endif %}">Home</a>
                 <a href="/farmers" class="nav-link {% if page == 'farmers' %}active{% endif %}">Find Produce</a>
                 <a href="/about" class="nav-link {% if page == 'about' %}active{% endif %}">About</a>
-                <a href="/login" class="nav-link {% if page == 'login' %}active{% endif %}">Login</a>
-                <a href="/register" class="btn btn-primary btn-sm">Join Free</a>
+
+                {% if user %}
+                    <span class="nav-user">Hi, {{ user.name.split(' ')[0] }}</span>
+                    <a href="/logout" class="nav-link">Logout</a>
+                {% else %}
+                    <a href="/login" class="nav-link {% if page == 'login' %}active{% endif %}">Login</a>
+                    <a href="/register" class="btn btn-primary btn-sm">Join Free</a>
+                {% endif %}
             </nav>
 
             <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
@@ -34,6 +40,13 @@
             </button>
         </div>
     </header>
+
+    <!-- Flash / Error messages -->
+    {% if error %}
+    <div class="alert alert-error">
+        <div class="container">{{ error }}</div>
+    </div>
+    {% endif %}
 
     <!-- Main Content -->
     <main>
