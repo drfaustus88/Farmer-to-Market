@@ -11,20 +11,20 @@
 <section class="section">
     <div class="container">
         <!-- Filters -->
-        <div class="filters-bar">
+        <form method="get" action="/farmers" class="filters-bar">
             <div class="filter-group">
                 <label for="province">Province</label>
                 <select id="province" name="province">
                     <option value="">All Provinces</option>
-                    <option value="gauteng">Gauteng</option>
-                    <option value="western-cape">Western Cape</option>
-                    <option value="kwazulu-natal">KwaZulu-Natal</option>
-                    <option value="eastern-cape">Eastern Cape</option>
-                    <option value="limpopo">Limpopo</option>
-                    <option value="mpumalanga">Mpumalanga</option>
-                    <option value="free-state">Free State</option>
-                    <option value="north-west">North West</option>
-                    <option value="northern-cape">Northern Cape</option>
+                    <option value="Gauteng" {% if filters.province == 'Gauteng' %}selected{% endif %}>Gauteng</option>
+                    <option value="Western Cape" {% if filters.province == 'Western Cape' %}selected{% endif %}>Western Cape</option>
+                    <option value="KwaZulu-Natal" {% if filters.province == 'KwaZulu-Natal' %}selected{% endif %}>KwaZulu-Natal</option>
+                    <option value="Eastern Cape" {% if filters.province == 'Eastern Cape' %}selected{% endif %}>Eastern Cape</option>
+                    <option value="Limpopo" {% if filters.province == 'Limpopo' %}selected{% endif %}>Limpopo</option>
+                    <option value="Mpumalanga" {% if filters.province == 'Mpumalanga' %}selected{% endif %}>Mpumalanga</option>
+                    <option value="Free State" {% if filters.province == 'Free State' %}selected{% endif %}>Free State</option>
+                    <option value="North West" {% if filters.province == 'North West' %}selected{% endif %}>North West</option>
+                    <option value="Northern Cape" {% if filters.province == 'Northern Cape' %}selected{% endif %}>Northern Cape</option>
                 </select>
             </div>
 
@@ -32,107 +32,80 @@
                 <label for="category">Category</label>
                 <select id="category" name="category">
                     <option value="">All Categories</option>
-                    <option value="vegetables">Vegetables</option>
-                    <option value="fruit">Fruit</option>
-                    <option value="herbs">Herbs</option>
-                    <option value="grains">Grains</option>
-                    <option value="livestock">Livestock Products</option>
-                    <option value="other">Other</option>
+                    <option value="vegetables" {% if filters.category == 'vegetables' %}selected{% endif %}>Vegetables</option>
+                    <option value="fruit" {% if filters.category == 'fruit' %}selected{% endif %}>Fruit</option>
+                    <option value="herbs" {% if filters.category == 'herbs' %}selected{% endif %}>Herbs</option>
+                    <option value="grains" {% if filters.category == 'grains' %}selected{% endif %}>Grains</option>
+                    <option value="livestock" {% if filters.category == 'livestock' %}selected{% endif %}>Livestock Products</option>
+                    <option value="other" {% if filters.category == 'other' %}selected{% endif %}>Other</option>
                 </select>
             </div>
 
             <div class="filter-group">
                 <label for="search">Search</label>
-                <input type="search" id="search" name="search" placeholder="Tomatoes, spinach, avocados...">
+                <input type="search" id="search" name="search"
+                       placeholder="Tomatoes, spinach, avocados..."
+                       value="{{ filters.search }}">
             </div>
 
-            <button class="btn btn-primary">Apply Filters</button>
-        </div>
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+        </form>
 
-        <!-- Placeholder products -->
+        {% if products %}
         <div class="products-grid">
+            {% for product in products %}
             <div class="product-card">
-                <div class="product-image placeholder">🥬</div>
+                <div class="product-image placeholder">
+                    {% if product.category.value == 'vegetables' %}🥬
+                    {% elif product.category.value == 'fruit' %}🍎
+                    {% elif product.category.value == 'herbs' %}🌿
+                    {% elif product.category.value == 'grains' %}🌽
+                    {% elif product.category.value == 'livestock' %}🥚
+                    {% else %}🧺{% endif %}
+                </div>
                 <div class="product-body">
-                    <span class="product-category">Vegetables</span>
-                    <h3>Fresh Spinach</h3>
-                    <p class="product-meta">Limpopo · 50kg available</p>
+                    <span class="product-category">{{ product.category.value | capitalize }}</span>
+                    <h3>
+                        {{ product.name }}
+                        {% if product.is_organic %}
+                        <span class="badge badge-organic">Organic</span>
+                        {% endif %}
+                    </h3>
+                    <p class="product-meta">
+                        {% if product.farmer and product.farmer.farmer_profile %}
+                            {{ product.farmer.farmer_profile.province }}
+                        {% else %}
+                            South Africa
+                        {% endif %}
+                        · {{ product.quantity_available }} {{ product.unit }} available
+                    </p>
                     <div class="product-footer">
-                        <span class="product-price">R25 <small>/ kg</small></span>
+                        <span class="product-price">
+                            R{{ "%.2f" | format(product.price_per_unit) }}
+                            <small>/ {{ product.unit }}</small>
+                        </span>
                         <a href="#" class="btn btn-sm btn-outline">View</a>
                     </div>
                 </div>
             </div>
-
-            <div class="product-card">
-                <div class="product-image placeholder">🍅</div>
-                <div class="product-body">
-                    <span class="product-category">Vegetables</span>
-                    <h3>Roma Tomatoes</h3>
-                    <p class="product-meta">Gauteng · 120kg available</p>
-                    <div class="product-footer">
-                        <span class="product-price">R18 <small>/ kg</small></span>
-                        <a href="#" class="btn btn-sm btn-outline">View</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image placeholder">🥑</div>
-                <div class="product-body">
-                    <span class="product-category">Fruit</span>
-                    <h3>Hass Avocados</h3>
-                    <p class="product-meta">Mpumalanga · 80kg available</p>
-                    <div class="product-footer">
-                        <span class="product-price">R45 <small>/ kg</small></span>
-                        <a href="#" class="btn btn-sm btn-outline">View</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image placeholder">🌽</div>
-                <div class="product-body">
-                    <span class="product-category">Grains</span>
-                    <h3>Sweetcorn</h3>
-                    <p class="product-meta">Free State · 200 cobs</p>
-                    <div class="product-footer">
-                        <span class="product-price">R8 <small>/ cob</small></span>
-                        <a href="#" class="btn btn-sm btn-outline">View</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image placeholder">🥕</div>
-                <div class="product-body">
-                    <span class="product-category">Vegetables</span>
-                    <h3>Carrots</h3>
-                    <p class="product-meta">Western Cape · 90kg available</p>
-                    <div class="product-footer">
-                        <span class="product-price">R15 <small>/ kg</small></span>
-                        <a href="#" class="btn btn-sm btn-outline">View</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <div class="product-image placeholder">🍊</div>
-                <div class="product-body">
-                    <span class="product-category">Fruit</span>
-                    <h3>Navel Oranges</h3>
-                    <p class="product-meta">Eastern Cape · 150kg available</p>
-                    <div class="product-footer">
-                        <span class="product-price">R22 <small>/ kg</small></span>
-                        <a href="#" class="btn btn-sm btn-outline">View</a>
-                    </div>
-                </div>
-            </div>
+            {% endfor %}
         </div>
-
-        <div class="empty-state" style="display: none;">
-            <p>No products match your filters yet. Check back soon or adjust your search.</p>
+        {% else %}
+        <div class="empty-state">
+            <p>
+                {% if filters.province or filters.category or filters.search %}
+                    No products match your filters. Try adjusting your search.
+                {% else %}
+                    No products have been listed yet. Check back soon!
+                {% endif %}
+            </p>
+            {% if not (filters.province or filters.category or filters.search) %}
+            <a href="/register" class="btn btn-primary">Join as a Farmer</a>
+            {% else %}
+            <a href="/farmers" class="btn btn-outline">Clear Filters</a>
+            {% endif %}
         </div>
+        {% endif %}
     </div>
 </section>
 {% endblock %}
