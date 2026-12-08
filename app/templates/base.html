@@ -25,6 +25,9 @@
                 <a href="/about" class="nav-link {% if page == 'about' %}active{% endif %}">About</a>
 
                 {% if user %}
+                    {% if user.role == 'farmer' %}
+                    <a href="/farmer/dashboard" class="nav-link {% if page == 'dashboard' %}active{% endif %}">Dashboard</a>
+                    {% endif %}
                     <span class="nav-user">Hi, {{ user.name.split(' ')[0] }}</span>
                     <a href="/logout" class="nav-link">Logout</a>
                 {% else %}
@@ -41,19 +44,16 @@
         </div>
     </header>
 
-    <!-- Flash / Error messages -->
     {% if error %}
     <div class="alert alert-error">
         <div class="container">{{ error }}</div>
     </div>
     {% endif %}
 
-    <!-- Main Content -->
     <main>
         {% block content %}{% endblock %}
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">

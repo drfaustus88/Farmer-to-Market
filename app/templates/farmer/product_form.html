@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>{% if is_edit %}Edit Product{% else %}Add New Product{% endif %}</h1>
+        <p class="page-subtitle">List your produce so buyers can find you.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="form-card">
+            {% if error %}
+            <div class="form-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="/farmer/products/new" class="product-form">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="name">Product Name *</label>
+                        <input type="text" id="name" name="name" required
+                               placeholder="e.g. Fresh Spinach"
+                               value="{{ form_data.name or '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="" disabled {% if not form_data.category %}selected{% endif %}>Select category</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat }}" {% if form_data.category == cat %}selected{% endif %}>
+                                {{ cat | capitalize }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="variety">Variety (optional)</label>
+                        <input type="text" id="variety" name="variety"
+                               placeholder="e.g. Roma, Hass, Cherry"
+                               value="{{ form_data.variety or '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unit">Unit *</label>
+                        <input type="text" id="unit" name="unit" required
+                               placeholder="e.g. kg, bunch, crate, cob"
+                               value="{{ form_data.unit or '' }}">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="price_per_unit">Price per unit (ZAR) *</label>
+                        <input type="number" id="price_per_unit" name="price_per_unit" required
+                               step="0.01" min="0.01"
+                               placeholder="25.00"
+                               value="{{ form_data.price_per_unit or '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity_available">Quantity Available *</label>
+                        <input type="number" id="quantity_available" name="quantity_available" required
+                               step="0.1" min="0"
+                               placeholder="50"
+                               value="{{ form_data.quantity_available or '' }}">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="harvest_date">Harvest Date (optional)</label>
+                        <input type="date" id="harvest_date" name="harvest_date"
+                               value="{{ form_data.harvest_date or '' }}">
+                    </div>
+
+                    <div class="form-group form-group-checkbox">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="is_organic"
+                                   {% if form_data.is_organic %}checked{% endif %}>
+                            <span>This product is organic</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description (optional)</label>
+                    <textarea id="description" name="description" rows="4"
+                              placeholder="Tell buyers more about this product...">{{ form_data.description or '' }}</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/farmer/dashboard" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        {% if is_edit %}Update Product{% else %}Add Product{% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
