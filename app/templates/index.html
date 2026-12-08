@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-content">
+            <h1>From Farm Gate<br>to Table — <span class="text-accent">Direct</span></h1>
+            <p class="hero-subtitle">
+                Connect with small-scale farmers across South Africa. 
+                Fair prices for farmers. Fresher produce for buyers.
+            </p>
+            <div class="hero-actions">
+                <a href="/farmers" class="btn btn-primary btn-lg">Browse Produce</a>
+                <a href="/register" class="btn btn-outline btn-lg">Join as a Farmer</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card">
+                <div class="hero-card-icon">🚜</div>
+                <h3>For Farmers</h3>
+                <p>List your produce and reach restaurants, wholesalers and consumers directly.</p>
+            </div>
+            <div class="hero-card">
+                <div class="hero-card-icon">🍽️</div>
+                <h3>For Buyers</h3>
+                <p>Source fresh, local produce with transparent pricing and reliable supply.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it Works -->
+<section class="section how-it-works">
+    <div class="container">
+        <div class="section-header">
+            <h2>How it Works</h2>
+            <p>Simple steps to connect farms with tables across South Africa.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Create Account</h3>
+                <p>Register as a Farmer or Buyer in under two minutes.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>List or Browse</h3>
+                <p>Farmers list available produce. Buyers search by province, category and price.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Connect & Order</h3>
+                <p>Message directly, place orders, and arrange collection or delivery.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Grow Together</h3>
+                <p>Build lasting relationships and support local agriculture.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Value Proposition -->
+<section class="section value-section">
+    <div class="container">
+        <div class="value-grid">
+            <div class="value-content">
+                <h2>Built for South African Agriculture</h2>
+                <ul class="value-list">
+                    <li>
+                        <strong>Fairer prices</strong>
+                        <span>Cut out unnecessary middlemen and keep more value on the farm.</span>
+                    </li>
+                    <li>
+                        <strong>Local focus</strong>
+                        <span>Province-based discovery so buyers can source nearby.</span>
+                    </li>
+                    <li>
+                        <strong>Mobile-first</strong>
+                        <span>Designed for the devices most farmers and buyers actually use.</span>
+                    </li>
+                    <li>
+                        <strong>Transparent</strong>
+                        <span>Clear pricing, availability and direct communication.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="value-stats">
+                <div class="stat-card">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Provinces</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">ZAR</div>
+                    <div class="stat-label">Local Currency</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0%</div>
+                    <div class="stat-label">Listing Fees (MVP)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Ready to connect?</h2>
+            <p>Whether you grow the food or serve it — Farmer-to-Market is for you.</p>
+            <div class="cta-actions">
+                <a href="/register" class="btn btn-primary btn-lg">Create Free Account</a>
+                <a href="/farmers" class="btn btn-outline-light btn-lg">Browse Produce</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
